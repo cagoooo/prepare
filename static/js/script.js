@@ -64,6 +64,8 @@ function renderQuota(user) {
         ? `今日最多 ${DAILY_LIMIT} 次`
         : `今日剩餘 ${remaining} / ${DAILY_LIMIT} 次`;
     el.classList.toggle('is-empty', remaining === 0);
+    const tip = document.getElementById('skill-quota-tip');
+    if (tip) tip.hidden = remaining === null || remaining > 1;
 }
 
 function showAuthMessage(text, isError = false) {
@@ -83,6 +85,7 @@ function setupAuthBar() {
     onUserChange(user => {
         signedOut.hidden = !!user;
         signedIn.hidden = !user;
+        if (!user) document.getElementById('skill-quota-tip').hidden = true;
         if (user) {
             nameEl.textContent = user.displayName || user.email || 'Google 使用者';
             renderQuota(user);
@@ -283,7 +286,8 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(async response => {
                 let data = {};
                 try { data = await response.json(); } catch (_) { }
-                if (typeof data.remaining === 'number') saveRemaining(data.remaining);
+                if (response.status === 429 && data.code === 'daily_limit') saveRemaining(0);
+                else if (typeof data.remaining === 'number') saveRemaining(data.remaining);
                 if (!response.ok || !data.success) {
                     return { success: false, error: friendlyPlanError(response.status, data) };
                 }

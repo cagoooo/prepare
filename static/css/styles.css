@@ -1111,3 +1111,37 @@ button[type="submit"]:hover {
     .auth-hint { font-size: 16px; }
     .google-login-btn { width: 100%; max-width: 320px; }
 }
+
+/* 小螢幕保留閱讀邊距，表格在結果區內捲動，不撐寬整個頁面。 */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (max-width: 900px) {
+    .container, .glass-loading, #result {
+        width: calc(100% - 24px);
+    }
+
+    .header { padding: 12px; }
+    form:hover, .container:hover { transform: none; }
+}
+
+@media (max-width: 600px) {
+    .container { padding: 12px; }
+    form { padding: 12px; }
+    #result, .glass-loading { padding: 16px; }
+    #result table { min-width: 560px; }
+    #result h3 { font-size: 24px; }
+    .rainbow-text::after { content: none; }
+    #bee-link, #feedback-link { width: 50px; height: 50px; padding: 0; }
+    #bottom-left-button { left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+    #feedback-container { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+/* 驗證元件最窄 300px，320px 手機需保留足夠空間。 */
+@media (max-width: 359px) {
+    .container { width: 100%; padding: 4px; }
+    form { padding: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
