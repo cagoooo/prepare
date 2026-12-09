@@ -67,7 +67,7 @@
     <title>桃園市石門國小數位備課小幫手</title>
     <meta name="description" content="石門國小教師數位備課小幫手：輸入教學領域、年級與單元，AI 協助激發符合十二年國教格式的教案靈感，並可一鍵下載 Word。">
     <meta name="app-version" content="__BUILD_VERSION__">
-    <meta name="theme-color" content="#e73c7e">
+    <meta name="theme-color" content="#1f3a6e">
     <link rel="canonical" href="https://cagoooo.github.io/prepare/">
 
     <!-- 網站圖示與 PWA -->
@@ -95,6 +95,10 @@
     <meta name="twitter:description" content="輸入教學領域、年級與單元，AI 協助激發十二年國教教案靈感，還能一鍵下載 Word。">
     <meta name="twitter:image" content="https://cagoooo.github.io/prepare/og-image.png?v=__OG_VERSION__">
 
+    <!-- 標題用襯線字（Noto Serif TC，免費可商用），內文走系統中文字；display=swap 不擋畫面 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
     <link rel="stylesheet" href="./static/css/styles.css">
     <script>
         // 舊頁面指向已被新版刪除的檔案時（換版後的 404），自動清除快取重新載入一次
@@ -127,50 +131,75 @@
 </head>
 
 <body>
-    <div class="header">
-        <img src="./static/images/logo.png" alt="學校 Logo" class="school-logo">
-        <h1 class="rainbow-text">教師數位備課小幫手</h1>
-    </div>
-    <div class="container">
-        <div id="auth-bar" class="auth-bar" aria-live="polite">
-            <div id="auth-signed-out" class="auth-signed-out">
-                <p class="auth-hint">🔒 請先用 Google 帳號登入才能使用（每人每天 3 次）</p>
-                <button type="button" id="google-login-btn" class="google-login-btn">使用 Google 帳號登入</button>
+    <a class="skip-link" href="#lesson-plan-form">跳到表單</a>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <img src="./static/images/logo.png" alt="石門國小校徽" class="school-logo">
+            <div class="brand">
+                <p class="brand-kicker">桃園市石門國小・教師工具</p>
+                <h1 class="site-title">教師數位備課小幫手</h1>
             </div>
-            <div id="auth-signed-in" class="auth-signed-in" hidden>
-                <span class="auth-user">👋 <b id="auth-user-name"></b></span>
-                <span id="auth-quota" class="auth-quota">今日剩餘 — / 3 次</span>
-                <button type="button" id="google-logout-btn" class="google-logout-btn">登出</button>
-            </div>
-            <p id="skill-quota-tip" hidden role="status" style="padding:12px 16px;background:#fff4df;border-radius:12px;line-height:1.7">今天的使用次數快用完了？也可以下載備課技能包，到 Gemini 或其他 AI 助手繼續規劃教案。 <a href="https://cagoooo.github.io/prepare-skills/" target="_blank" rel="noopener noreferrer">前往技能包下載網站 ↗</a></p>
-            <p id="auth-message" class="auth-message" role="status"></p>
         </div>
-        <form id="lesson-plan-form">
-            <div class="form-group">
-                <label for="subject" class="animated-label">教學領域(必填)：</label>
-                <input type="text" id="subject" name="subject" class="animated-input" maxlength="100" required>
+    </header>
+
+    <main class="layout">
+        <section class="intro" aria-labelledby="intro-title">
+            <p class="intro-eyebrow">AI 教案靈感</p>
+            <h2 id="intro-title" class="intro-title">輸入單元，<br>讓 AI 幫您<mark>激發教案靈感</mark></h2>
+            <p class="intro-lead">填寫教學領域、年級與單元，就能得到符合十二年國教格式的教案草稿，完成後還能一鍵下載 Word。</p>
+            <ol class="steps">
+                <li><span class="step-no">1</span><div><strong>登入</strong><small>用 Google 帳號登入</small></div></li>
+                <li><span class="step-no">2</span><div><strong>填寫</strong><small>領域、年級與單元名稱</small></div></li>
+                <li><span class="step-no">3</span><div><strong>取得教案</strong><small>通過驗證後產出，可下載 Word</small></div></li>
+            </ol>
+            <p class="intro-note">產出內容僅供參考，請老師審閱後再使用。</p>
+        </section>
+
+        <div class="panel container">
+            <div id="auth-bar" class="auth-bar" aria-live="polite">
+                <div id="auth-signed-out" class="auth-signed-out">
+                    <p class="auth-hint">🔒 請先用 Google 帳號登入才能使用（每人每天 3 次）</p>
+                    <button type="button" id="google-login-btn" class="google-login-btn">使用 Google 帳號登入</button>
+                </div>
+                <div id="auth-signed-in" class="auth-signed-in" hidden>
+                    <span class="auth-user">👋 <b id="auth-user-name"></b></span>
+                    <span id="auth-quota" class="auth-quota">今日剩餘 — / 3 次</span>
+                    <button type="button" id="google-logout-btn" class="google-logout-btn">登出</button>
+                </div>
+                <p id="skill-quota-tip" hidden role="status" style="padding:12px 16px;background:#fff4df;border-radius:12px;line-height:1.7">今天的使用次數快用完了？也可以下載備課技能包，到 Gemini 或其他 AI 助手繼續規劃教案。 <a href="https://cagoooo.github.io/prepare-skills/" target="_blank" rel="noopener noreferrer">前往技能包下載網站 ↗</a></p>
+                <p id="auth-message" class="auth-message" role="status"></p>
             </div>
-            <div class="form-group">
-                <label for="grade" class="animated-label">實施年級(必填)：</label>
-                <input type="text" id="grade" name="grade" class="animated-input" maxlength="40" required>
-            </div>
-            <div class="form-group">
-                <label for="unit" class="animated-label">單元名稱(必填)：</label>
-                <input type="text" id="unit" name="unit" class="animated-input" maxlength="120" required>
-            </div>
-            <div class="form-group">
-                <label for="details" class="animated-label">額外細節(選填～填了可大幅增強產出結果！)：</label>
-                <textarea id="details" name="details" rows="4" maxlength="1600" class="animated-input"></textarea>
-            </div>
-            <div class="form-group turnstile-group">
-                <label class="animated-label">安全驗證：</label>
-                <div id="turnstile-widget" aria-label="Cloudflare 人機驗證"></div>
-                <p id="turnstile-status" role="status" aria-live="polite">正在載入安全驗證…</p>
-                <p class="usage-notice">需用 Google 帳號登入，每人每天最多產生 3 份教案（台北時間午夜重置）；下載 Word 每個網路每小時 10 次；額外輸入最多 1,600 字。</p>
-            </div>
-            <button type="submit" class="generate-button">激發教案靈感(供參考)</button>
-        </form>
-    </div>
+            <form id="lesson-plan-form">
+                <div class="field-row">
+                    <div class="form-group">
+                        <label for="subject" class="animated-label">教學領域 <span class="req">必填</span></label>
+                        <input type="text" id="subject" name="subject" class="animated-input" maxlength="100" placeholder="例：國語、數學、自然" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grade" class="animated-label">實施年級 <span class="req">必填</span></label>
+                        <input type="text" id="grade" name="grade" class="animated-input" maxlength="40" placeholder="例：三年級" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="unit" class="animated-label">單元名稱 <span class="req">必填</span></label>
+                    <input type="text" id="unit" name="unit" class="animated-input" maxlength="120" placeholder="輸入課本上的單元名稱" required>
+                </div>
+                <div class="form-group">
+                    <label for="details" class="animated-label">額外細節 <span class="opt">選填</span></label>
+                    <textarea id="details" name="details" rows="4" maxlength="1600" class="animated-input" placeholder="填得越具體，產出的結果越貼近需求"></textarea>
+                    <p class="field-hint">填了可大幅增強產出結果！</p>
+                </div>
+                <div class="form-group turnstile-group">
+                    <label class="animated-label">安全驗證</label>
+                    <div id="turnstile-widget" aria-label="Cloudflare 人機驗證"></div>
+                    <p id="turnstile-status" role="status" aria-live="polite">正在載入安全驗證…</p>
+                    <p class="usage-notice">需用 Google 帳號登入，每人每天最多產生 3 份教案（台北時間午夜重置）；下載 Word 每個網路每小時 10 次；額外輸入最多 1,600 字。</p>
+                </div>
+                <button type="submit" class="generate-button">激發教案靈感（供參考）</button>
+            </form>
+        </div>
+    </main>
 
     <!-- 進度條容器 -->
     <div id="progress-container" class="glass-loading" style="display: none;">
@@ -188,10 +217,11 @@
         <h3>教學活動設計</h3>
         <!-- The generated content will be inserted here -->
     </div>
-    <!-- 贊助入口：請我喝杯珍奶（先看說明，再自己決定要不要前往） -->
-    <button type="button" id="support-fab" data-support-open="floating" aria-haspopup="dialog" aria-controls="support-dialog">
+
+    <!-- 贊助入口：請我喝杯珍奶（圓形小按鈕，先看說明，再自己決定要不要前往） -->
+    <button type="button" id="support-fab" data-support-open="floating" aria-haspopup="dialog" aria-controls="support-dialog" aria-label="請我喝杯珍奶">
         <span class="support-fab-icon" aria-hidden="true">🧋</span>
-        <span class="support-fab-text">請我喝杯珍奶</span>
+        <span class="support-fab-text" aria-hidden="true">請我喝杯珍奶</span>
     </button>
     <dialog id="support-dialog" aria-labelledby="support-title" aria-describedby="support-desc">
         <div class="support-card">
@@ -208,27 +238,32 @@
             </div>
         </div>
     </dialog>
-    <footer class="modern-footer">
-        <div class="footer-glass-card">
-            <div class="footer-content">
-                <div class="social-links">
-                    <a href="https://www.facebook.com/tycsmes" target="_blank" class="social-link facebook"
-                        title="Facebook 粉絲專頁">
-                        <span class="social-icon">📱</span>
-                    </a>
-                    <a href="https://www.youtube.com/user/tycsmes/featured" target="_blank"
-                        rel="noopener noreferrer" class="social-link youtube" title="石門國小官方 YouTube 頻道">
-                        <span class="social-icon">📺</span>
-                    </a>
-                </div>
-                <button type="button" class="footer-support" data-support-open="footer" aria-haspopup="dialog" aria-controls="support-dialog">
-                    🧋 覺得好用嗎？歡迎請阿凱老師喝杯珍奶
-                </button>
-                <div class="designer-credit">
-                    Designed with ❤️ by <a href="https://cagoooo.github.io/Akai/"
-                        target="_blank" class="author-link">阿凱老師</a>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="./static/images/logo.png" alt="" width="52" height="52">
+                <div>
+                    <strong>教師數位備課小幫手</strong>
+                    <span>為石門國小與各校老師準備的 AI 備課工具</span>
                 </div>
             </div>
+            <ul class="footer-points">
+                <li><span class="fp-icon" aria-hidden="true">🔒</span><div><strong>登入後使用</strong><small>每人每天最多 3 次</small></div></li>
+                <li><span class="fp-icon" aria-hidden="true">📝</span><div><strong>十二年國教格式</strong><small>產出的教案僅供參考</small></div></li>
+                <li><span class="fp-icon" aria-hidden="true">📥</span><div><strong>一鍵下載 Word</strong><small>完成後可直接取得檔案</small></div></li>
+            </ul>
+            <nav class="footer-links" aria-label="快速連結">
+                <a href="https://www.facebook.com/tycsmes" target="_blank" rel="noopener noreferrer" class="footer-link">📱 石門國小 Facebook</a>
+                <a href="https://www.youtube.com/user/tycsmes/featured" target="_blank" rel="noopener noreferrer" class="footer-link">📺 石門國小 YouTube</a>
+                <button type="button" class="footer-link footer-support" data-support-open="footer" aria-haspopup="dialog" aria-controls="support-dialog">🧋 請我喝杯珍奶</button>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+                <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author author-link">阿凱老師</a>
+                <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span>
+            </p>
         </div>
     </footer>
     <script type="module" src="./static/js/script.js"></script>
