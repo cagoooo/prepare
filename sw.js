@@ -1,7 +1,7 @@
 // 備課小幫手 Service Worker
-// 42-2d6fd688d49b6bf28377a666b4d48636aae2300d 於 build 時由 vite.config.js 換成「CI run number-commit hash」，
+// 43-9ada5b4950e3f3c8fe19de86f5bd09c186fc1b53 於 build 時由 vite.config.js 換成「CI run number-commit hash」，
 // 每個新 commit 都會讓 sw.js 內容改變，瀏覽器才偵測得到新版。
-const VERSION = '42-2d6fd688d49b6bf28377a666b4d48636aae2300d';
+const VERSION = '43-9ada5b4950e3f3c8fe19de86f5bd09c186fc1b53';
 const CACHE_PREFIX = 'prepare-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 
