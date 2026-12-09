@@ -188,20 +188,26 @@
         <h3>教學活動設計</h3>
         <!-- The generated content will be inserted here -->
     </div>
-    <!-- 左下角點石成金按鈕 -->
-    <div id="bottom-left-button">
-        <a href="https://lin.ee/TWuFLXo" target="_blank" id="bee-link">
-            <span class="feedback-icon"></span>
-            <span class="feedback-text">點『石』成金🐝(評語優化)</span>
-        </a>
-    </div>
-    <div id="feedback-container">
-        <a href="https://cagoooo.github.io/Akai/wish/" target="_blank" rel="noopener" id="feedback-link"
-            title="前往阿凱老師教育科技專區留言回饋、許願新工具">
-            <span class="feedback-icon">💡</span>
-            <span class="feedback-text">回饋許願｜阿凱老師教育專區</span>
-        </a>
-    </div>
+    <!-- 贊助入口：請我喝杯珍奶（先看說明，再自己決定要不要前往） -->
+    <button type="button" id="support-fab" aria-haspopup="dialog" aria-controls="support-dialog">
+        <span class="support-fab-icon" aria-hidden="true">🧋</span>
+        <span class="support-fab-text">請我喝杯珍奶</span>
+    </button>
+    <dialog id="support-dialog" aria-labelledby="support-title" aria-describedby="support-desc">
+        <div class="support-card">
+            <div class="support-emoji" aria-hidden="true">🧋</div>
+            <h2 id="support-title">請阿凱老師喝杯珍奶</h2>
+            <div id="support-desc">
+                <p>謝謝老師使用備課小幫手！這個工具<strong>免費使用，以後也會一直免費</strong>。</p>
+                <p>如果它幫您省下了備課時間，也歡迎請我喝杯珍奶。心意會用在 AI 呼叫費用、雲端與資料庫，以及開發更多好用的教學工具，讓我能持續陪著老師們。</p>
+                <p class="support-note">純屬心意，沒有任何交換條件；不贊助也能使用全部功能。同學們不用贊助喔！</p>
+            </div>
+            <div class="support-actions">
+                <a id="support-go" class="support-go" href="https://cagoo.bobaboba.me" target="_blank" rel="noopener noreferrer">前往請喝珍奶 🧋</a>
+                <button type="button" id="support-close" class="support-close">下次再說</button>
+            </div>
+        </div>
+    </dialog>
     <footer class="modern-footer">
         <div class="footer-glass-card">
             <div class="footer-content">
@@ -223,6 +229,7 @@
         </div>
     </footer>
     <script type="module" src="./static/js/script.js"></script>
+    <script type="module" src="./static/js/support.js"></script>
 </body>
 
 </html>
