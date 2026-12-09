@@ -385,7 +385,8 @@ exports.generatePlan = onRequest(
         region: "asia-east1",
         cors: "https://cagoooo.github.io",
         serviceAccount: "prepare-plan-runtime@teacher-c571b.iam.gserviceaccount.com",
-        maxInstances: 5,
+        maxInstances: 15,
+        memory: "1GiB",
         concurrency: 1,
     },
     async (req, res) => {
@@ -625,7 +626,8 @@ exports.downloadDocx = onRequest({
     region: "asia-east1",
     cors: "https://cagoooo.github.io",
     serviceAccount: "prepare-download-runtime@teacher-c571b.iam.gserviceaccount.com",
-    maxInstances: 5,
+    maxInstances: 15,
+    memory: "1GiB",
     concurrency: 1,
     secrets: [RATE_LIMIT_HMAC_KEY, TURNSTILE_SECRET],
 }, async (req, res) => {
