@@ -1115,3 +1115,24 @@ button[type="submit"]:hover {
 @media (prefers-reduced-motion: reduce) {
     #support-fab { transition: none; }
 }
+
+.footer-support {
+    max-width: 100%;
+    padding: 12px 22px;
+    border: 2px solid #5b3a29;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffe6a7, #ffc971);
+    color: #4a2c1a;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    box-shadow: 2px 3px 0 #5b3a29;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.footer-support:hover { transform: translate(-1px, -2px); box-shadow: 3px 5px 0 #5b3a29; }
+.footer-support:active { transform: translate(2px, 3px); box-shadow: 0 0 0 #5b3a29; }
+.footer-support:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+@media (max-width: 600px) { .footer-support { font-size: 15px; padding: 11px 16px; } }
+@media (prefers-reduced-motion: reduce) { .footer-support { transition: none; } }
