@@ -6,7 +6,8 @@ initServiceWorker();
 // API 端點切換：使用 Firebase 2nd Gen 獨立功能網址 (解決 CORS 與網址代溝)
 const GENERATE_PLAN_URL = 'https://asia-east1-teacher-c571b.cloudfunctions.net/generatePlan';
 const DOWNLOAD_DOCX_URL = 'https://asia-east1-teacher-c571b.cloudfunctions.net/downloadDocx';
-const TURNSTILE_SITE_KEY = '0x4AAAAAAFIt_ajnZaQP0S-J';
+// 2027-01-02：與同專案領域共備GO、漢語新解統一共用 cagoooo.github.io 的 Cloudflare Turnstile Site Key
+const TURNSTILE_SITE_KEY = '0x4AAAAAADevm2q_3Az4ZjUN';
 
 let turnstileToken = null;
 let turnstileWidgetId = null;

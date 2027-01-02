@@ -10,7 +10,7 @@
  * ⚠️ 本檔在 cagoooo/words 與 cagoooo/prepare 的 functions/ 各有一份，內容必須一致。
  *    改其中一份時，另一份也要同步，避免日後部署互蓋。
  *
- * - Turnstile secret 放 Secret Manager：WORDS_TURNSTILE_SECRET（函式 secrets 要加上它）
+ * - Turnstile secret 放 Secret Manager：TURNSTILE_SECRET（與同專案備課小幫手、領域共備GO 共用）
  * - 使用 firebase-admin 預設 app（呼叫端要先 initializeApp）
  */
 

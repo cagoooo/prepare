@@ -44,12 +44,11 @@ const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 const LINE_CHANNEL_ACCESS_TOKEN = defineSecret("LINE_CHANNEL_ACCESS_TOKEN");
 // 與同專案其他函式（領域共備GO）共用同一個 LINE 管理員 userId secret，避免重複保管費
 const LINE_ADMIN_USER_ID = defineSecret("LINE_ADMIN_USER_ID");
-const TURNSTILE_SECRET = defineSecret("PREPARE_TURNSTILE_SECRET");
+// 2027-01-02：備課小幫手、領域共備GO、漢語新解三站統一共用同一個 cagoooo.github.io Turnstile secret
+const TURNSTILE_SECRET = defineSecret("TURNSTILE_SECRET");
 const RATE_LIMIT_HMAC_KEY = defineSecret("PREPARE_RATE_LIMIT_HMAC_KEY");
-// Google Chat 通知網址：漢語新解（generateExplanation）每次被使用都通知網站主人
+// Google Chat 通知網址：備課小幫手與漢語新解每次被使用都通知網站主人
 const GOOGLE_CHAT_WEBHOOK_URL = defineSecret("GOOGLE_CHAT_WEBHOOK_URL");
-// 漢語新解的 Cloudflare Turnstile secret（與 PIRLS 共用同一個 widget）
-const WORDS_TURNSTILE_SECRET = defineSecret("WORDS_TURNSTILE_SECRET");
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const TURNSTILE_EXPECTED_HOSTNAME = "cagoooo.github.io";
@@ -78,7 +77,7 @@ function getClientIp(req) {
 async function verifyTurnstileToken(token) {
     let secret;
     try {
-        secret = TURNSTILE_SECRET.value();
+        secret = (TURNSTILE_SECRET.value() || "").trim();
     } catch (_) {
         return { ok: false, status: 503, error: "人機驗證尚未完成設定，請稍後再試。" };
     }
@@ -763,7 +762,7 @@ const WORDS_MAX_REQUESTS = 5;
 exports.generateExplanation = onRequest({
     region: "asia-east1",
     cors: true,
-    secrets: [GEMINI_API_KEY, GOOGLE_CHAT_WEBHOOK_URL, WORDS_TURNSTILE_SECRET]
+    secrets: [GEMINI_API_KEY, GOOGLE_CHAT_WEBHOOK_URL, TURNSTILE_SECRET]
 }, async (req, res) => {
     return cors(req, res, async () => {
         const startedAt = Date.now();
@@ -819,7 +818,7 @@ exports.generateExplanation = onRequest({
                     await report("failed", { error: "輸入過長" });
                     return res.status(400).json({ error: "詞彙太長了，請輸入 50 字以內" });
                 }
-                await wordsVerifyTurnstile(req.body && req.body.turnstileToken, WORDS_TURNSTILE_SECRET.value(), clientIp);
+                await wordsVerifyTurnstile(req.body && req.body.turnstileToken, (TURNSTILE_SECRET.value() || "").trim(), clientIp);
                 quota = await wordsConsumeDailyQuota(user);
             } catch (guardErr) {
                 if (guardErr instanceof WordsGuardError) {
