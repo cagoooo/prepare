@@ -25,6 +25,9 @@
     "opencc-js": "^1.0.5"
   },
   "overrides": {
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "htmlparser2": {
+      "domutils": "^4.1.0"
+    }
   }
 }
