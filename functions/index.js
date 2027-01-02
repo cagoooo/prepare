@@ -42,7 +42,8 @@ const rateLimitDb = getFirestore(admin.app(), "prepare-rate-limits");
 // ─── Firebase Secret Manager ────────────────────────────────────────────────
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
 const LINE_CHANNEL_ACCESS_TOKEN = defineSecret("LINE_CHANNEL_ACCESS_TOKEN");
-const LINE_USER_ID = defineSecret("LINE_USER_ID");
+// 與同專案其他函式（領域共備GO）共用同一個 LINE 管理員 userId secret，避免重複保管費
+const LINE_ADMIN_USER_ID = defineSecret("LINE_ADMIN_USER_ID");
 const TURNSTILE_SECRET = defineSecret("PREPARE_TURNSTILE_SECRET");
 const RATE_LIMIT_HMAC_KEY = defineSecret("PREPARE_RATE_LIMIT_HMAC_KEY");
 // Google Chat 通知網址：漢語新解（generateExplanation）每次被使用都通知網站主人
@@ -381,7 +382,7 @@ async function repairDocxPackage(docxBuffer) {
 // ─── generatePlan Cloud Function ────────────────────────────────────────────
 exports.generatePlan = onRequest(
     {
-        secrets: [GEMINI_API_KEY, LINE_CHANNEL_ACCESS_TOKEN, LINE_USER_ID, TURNSTILE_SECRET, RATE_LIMIT_HMAC_KEY, GOOGLE_CHAT_WEBHOOK_URL],
+        secrets: [GEMINI_API_KEY, LINE_CHANNEL_ACCESS_TOKEN, LINE_ADMIN_USER_ID, TURNSTILE_SECRET, RATE_LIMIT_HMAC_KEY, GOOGLE_CHAT_WEBHOOK_URL],
         region: "asia-east1",
         cors: "https://cagoooo.github.io",
         serviceAccount: "prepare-plan-runtime@teacher-c571b.iam.gserviceaccount.com",
@@ -587,8 +588,8 @@ exports.generatePlan = onRequest(
                 }
 
                 try {
-                    const lineToken = LINE_CHANNEL_ACCESS_TOKEN.value();
-                    const lineUserId = LINE_USER_ID.value();
+                    const lineToken = (LINE_CHANNEL_ACCESS_TOKEN.value() || "").trim();
+                    const lineUserId = (LINE_ADMIN_USER_ID.value() || "").trim();
                     if (lineToken && lineUserId) {
                         const client = new line.messagingApi.MessagingApiClient({ channelAccessToken: lineToken });
                         const flexBody = parseHtmlToFlexBody(content);
