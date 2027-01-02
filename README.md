@@ -2,7 +2,7 @@
 
 🌐 **線上使用：[教師數位備課教案小幫手](https://cagoooo.github.io/prepare/)**
 
-> 📌 **目前版本：v1.0.0**（版本管理自 2026-09-06 起，依據 `package.json`）
+> 📌 **目前版本：v1.1.0**（版本管理自 2026-09-06 起，依據 `package.json`；2027-01-02 升級 Gemini 備課技能包一鍵分享超連結入口）
 
 這是一個專為台灣教師設計的教案生成系統。教師只需輸入基本單元資訊與教學目標，系統即可透過 Google Gemini 自動產出符合十二年國教格式的教案。
 
@@ -10,6 +10,7 @@
 - **智慧教案生成**：基於 Google Gemini（`gemini-2.5-flash-lite`），生成包含核心素養、學習重點、教學活動等 20 個項目的完整教案。
 - **Word 下載功能**：一鍵將生成的教案轉換為標準的 `.docx` 格式。
 - **十二年國教適配**：詞彙與邏輯完全符合台灣教育架構。
+- **Gemini 備課技能包一鍵加入**：內建 #150 教師備課技能包官方分享超連結（[一鍵加入 Gemini 技能 ↗](https://gemini.google.com/customize/skills/d/1Thcg9oDOAMZp59oLLB5-q8fKVDT5A5Lj?usp=sharing)｜[3 步教學頁](https://cagoooo.github.io/prepare-skills/)），免下載、免上傳、10 秒裝進自己的 Gemini。
 
 ## 🛠️ 技術架構
 - **Frontend**：Vite／HTML／Vanilla CSS／JavaScript，部署在 GitHub Pages（`gh-pages` 分支）

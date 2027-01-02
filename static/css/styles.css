@@ -200,6 +200,95 @@ body {
     color: var(--muted);
 }
 
+/* ---------- Gemini 技能一鍵加入卡片（桌機／手機平板全程可見） ---------- */
+.skill-callout {
+    margin-top: var(--sp-3);
+    padding: 16px 18px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--r-md);
+    box-shadow: 4px 5px 0 var(--gold);
+}
+.skill-callout-kicker {
+    margin: 0 0 6px;
+    font-size: var(--fs-xs);
+    font-weight: 900;
+    letter-spacing: .06em;
+    color: var(--navy);
+}
+.skill-callout-desc {
+    margin: 0 0 12px;
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+    color: var(--ink);
+}
+.skill-callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.skill-btn-primary,
+.skill-btn-copy,
+.skill-quota-primary,
+.skill-quota-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.skill-btn-primary,
+.skill-quota-primary {
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 2px 3px 0 var(--ink);
+}
+.skill-btn-primary:hover,
+.skill-quota-primary:hover {
+    background: #efb94d;
+    transform: translate(-1px, -2px);
+    box-shadow: 3px 5px 0 var(--ink);
+}
+.skill-btn-copy,
+.skill-quota-copy {
+    background: var(--paper-2);
+    color: var(--ink);
+}
+.skill-btn-copy:hover,
+.skill-quota-copy:hover {
+    background: var(--paper);
+}
+.skill-callout-guide,
+.skill-quota-guide {
+    display: inline-block;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.skill-callout-guide:hover,
+.skill-quota-guide:hover {
+    color: var(--navy-2);
+}
+
+#prepare-faq {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none !important;
+}
+
 /* ---------- 右欄：表單面板 ---------- */
 .panel {
     padding: clamp(1rem, 2.4vw, 2rem);
@@ -262,8 +351,62 @@ body {
 .auth-message { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--muted); }
 .auth-message:empty { display: none; }
 .auth-message.is-error { color: var(--danger); font-weight: 700; }
-#skill-quota-tip { margin: 10px 0 0; font-size: var(--fs-sm); }
-#skill-quota-tip a { color: var(--navy); font-weight: 700; }
+.skill-quota-tip {
+    margin: 12px 0 0;
+    padding: 14px 16px;
+    background: #fff4df;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+}
+.skill-quota-tip[hidden] { display: none; }
+.skill-quota-text { margin: 0 0 10px; color: var(--ink); }
+.skill-quota-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+.skill-share-toast {
+    position: fixed;
+    z-index: 10010;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(500px, calc(100vw - 24px));
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--navy);
+    color: #fff;
+    border: 2px solid var(--gold);
+    border-radius: var(--r-md);
+    box-shadow: 0 12px 32px rgba(28, 39, 64, .35);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+}
+.skill-share-toast strong { display: block; margin-bottom: 4px; color: var(--gold-soft); }
+.skill-share-toast a { color: var(--gold-soft); word-break: break-all; }
+.skill-share-toast code {
+    background: rgba(255, 255, 255, .18);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+.skill-share-toast-close {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+.skill-share-toast-close:hover { background: rgba(255, 255, 255, .16); }
 
 /* 表單 */
 form { margin: 0; }
@@ -523,6 +666,7 @@ textarea.animated-input { resize: vertical; min-height: 7rem; }
 }
 .footer-link:hover { transform: translate(-1px, -2px); box-shadow: 3px 5px 0 rgba(28, 39, 64, .3); }
 .footer-support { background: var(--gold-soft); }
+.footer-skill { background: #e8f1ff; }
 .footer-bottom {
     width: var(--maxw);
     margin: 0 auto;
@@ -647,6 +791,10 @@ textarea.animated-input { resize: vertical; min-height: 7rem; }
     .brand-kicker { letter-spacing: .06em; }
     .auth-signed-out { flex-direction: column; align-items: stretch; text-align: center; }
     .google-login-btn { width: 100%; }
+    .skill-callout-actions .skill-btn-primary,
+    .skill-callout-actions .skill-btn-copy,
+    .skill-quota-actions .skill-quota-primary,
+    .skill-quota-actions .skill-quota-copy { width: 100%; }
     .glass-loading { padding: var(--sp-3) var(--sp-2); }
 }
 @media (max-width: 359px) {

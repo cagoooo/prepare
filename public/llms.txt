@@ -4,6 +4,8 @@
 
 ## 網址與資源
 - 官方網站：https://cagoooo.github.io/prepare/
+- 教師備課技能包一鍵加入 Gemini：https://gemini.google.com/customize/skills/d/1Thcg9oDOAMZp59oLLB5-q8fKVDT5A5Lj?usp=sharing
+- 教師備課技能包 3 步教學頁（#150）：https://cagoooo.github.io/prepare-skills/
 - [阿凱專區 #58 工具介紹](https://cagoooo.github.io/Akai/tool/58/)
 - [完整教學長文](https://cagoooo.github.io/Akai/blog/prepare-58-lesson-plan/)
 - [阿凱老師教育科技創新專區](https://cagoooo.github.io/Akai/)
@@ -12,6 +14,7 @@
 - 對齊台灣十二年國教（108 課綱）架構，包含核心素養、學習表現、學習內容與多元評量
 - 一鍵輸出可編輯的標準 Microsoft Word（.docx）教案檔案
 - 免費免安裝，打開瀏覽器即可協助老師快速完成備課初稿
+- 內建 #150 教師備課技能包 Gemini 官方一鍵分享連結，免下載、免上傳、10 秒加入自己的 Gemini 連續對話調整
 
 ## 常見問題（FAQ）
 - **Q：教師數位備課教案小幫手可以下載 Word 檔編輯嗎？**
@@ -19,4 +22,4 @@
 - **Q：產出的教案符合台灣 108 課綱格式嗎？**
   A：是的，欄位設計對齊十二年國教核心素養、學習表現與學習內容、引起動機／發展／綜合活動及多元評量，正式上課前仍請老師依實際單元核對調整。
 - **Q：想在自己的 Gemini 帳號連續對話調整教案，有別的版本嗎？**
-  A：可以搭配 #150 教師備課技能包（https://cagoooo.github.io/prepare-skills/），把整套備課流程裝進自己的 Gemini 使用。
+  A：可以點 #150 教師備課技能包一鍵分享連結（https://gemini.google.com/customize/skills/d/1Thcg9oDOAMZp59oLLB5-q8fKVDT5A5Lj?usp=sharing），免下載、免上傳、10 秒一鍵加入自己的 Gemini；詳細 3 步教學見 https://cagoooo.github.io/prepare-skills/。
